@@ -1,0 +1,3 @@
+management_group_id          = "az104-mg1"
+management_group_display_name = "az104-mg1"
+helpdesk_group_name          = "Help Desk"
