@@ -1,0 +1,229 @@
+{
+  "version": 4,
+  "terraform_version": "1.14.9",
+  "serial": 11,
+  "lineage": "4f85dd36-6418-35ae-08d4-dd6c2dac4ce5",
+  "outputs": {
+    "group_id": {
+      "value": "9383257d-f81c-438e-a370-86eda0a897f0",
+      "type": "string"
+    },
+    "invitation_url": {
+      "value": "https://login.microsoftonline.com/redeem?rd=https%3a%2f%2finvitations.microsoft.com%2fredeem%2f%3ftenant%3d4cd1d32f-50b9-46b8-9952-01446b0e847e%26user%3d6adc4ba3-00a7-46f2-b93a-4cba7e9060ce%26ticket%3d9td0ofnhOKD2qhBKFgOZuFVXj%25252bYl2BF8jcpAbfnRkvY%25253d%26ver%3d2.0",
+      "type": "string"
+    },
+    "user_id": {
+      "value": "db52de78-afb0-4874-936b-14ed833ec140",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "data",
+      "type": "azuread_client_config",
+      "name": "current",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azuread\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "client_id": "04b07795-8ddb-461a-bbee-02f9e1bf7b46",
+            "id": "4cd1d32f-50b9-46b8-9952-01446b0e847e-04b07795-8ddb-461a-bbee-02f9e1bf7b46-468a693a-11de-4c1b-b157-7b40a14ae715",
+            "object_id": "468a693a-11de-4c1b-b157-7b40a14ae715",
+            "tenant_id": "4cd1d32f-50b9-46b8-9952-01446b0e847e",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "azuread_group",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azuread\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "administrative_unit_ids": [],
+            "assignable_to_role": false,
+            "auto_subscribe_new_members": false,
+            "behaviors": [],
+            "description": "Administrators for Azure lab",
+            "display_name": "IT Lab Administrators",
+            "dynamic_membership": [],
+            "external_senders_allowed": false,
+            "hide_from_address_lists": false,
+            "hide_from_outlook_clients": false,
+            "id": "/groups/9383257d-f81c-438e-a370-86eda0a897f0",
+            "mail": "",
+            "mail_enabled": false,
+            "mail_nickname": "b6119a1f-a",
+            "members": [
+              "db52de78-afb0-4874-936b-14ed833ec140"
+            ],
+            "object_id": "9383257d-f81c-438e-a370-86eda0a897f0",
+            "onpremises_domain_name": "",
+            "onpremises_group_type": "",
+            "onpremises_netbios_name": "",
+            "onpremises_sam_account_name": "",
+            "onpremises_security_identifier": "",
+            "onpremises_sync_enabled": false,
+            "owners": [
+              "468a693a-11de-4c1b-b157-7b40a14ae715"
+            ],
+            "preferred_language": "",
+            "prevent_duplicate_names": false,
+            "provisioning_options": [],
+            "proxy_addresses": [],
+            "security_enabled": true,
+            "theme": "",
+            "timeouts": null,
+            "types": [],
+            "visibility": "",
+            "writeback_enabled": false
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjMwMDAwMDAwMDAwMCwicmVhZCI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjE4MDAwMDAwMDAwMDB9LCJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "data.azuread_client_config.current"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "azuread_group_member",
+      "name": "user_member",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azuread\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "group_object_id": "9383257d-f81c-438e-a370-86eda0a897f0",
+            "id": "9383257d-f81c-438e-a370-86eda0a897f0/member/db52de78-afb0-4874-936b-14ed833ec140",
+            "member_object_id": "db52de78-afb0-4874-936b-14ed833ec140",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJyZWFkIjozMDAwMDAwMDAwMDB9fQ==",
+          "dependencies": [
+            "azuread_group.main",
+            "azuread_user.main",
+            "data.azuread_client_config.current"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "azuread_invitation",
+      "name": "guest",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azuread\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "6adc4ba3-00a7-46f2-b93a-4cba7e9060ce",
+            "message": [
+              {
+                "additional_recipients": [],
+                "body": "Welcome to Azure Lab",
+                "language": ""
+              }
+            ],
+            "redeem_url": "https://login.microsoftonline.com/redeem?rd=https%3a%2f%2finvitations.microsoft.com%2fredeem%2f%3ftenant%3d4cd1d32f-50b9-46b8-9952-01446b0e847e%26user%3d6adc4ba3-00a7-46f2-b93a-4cba7e9060ce%26ticket%3d9td0ofnhOKD2qhBKFgOZuFVXj%25252bYl2BF8jcpAbfnRkvY%25253d%26ver%3d2.0",
+            "redirect_url": "https://portal.azure.com",
+            "timeouts": null,
+            "user_display_name": "Guest User",
+            "user_email_address": "",
+            "user_id": "468a693a-11de-4c1b-b157-7b40a14ae715",
+            "user_type": "Guest"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJyZWFkIjozMDAwMDAwMDAwMDB9fQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "azuread_user",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azuread\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "about_me": "",
+            "account_enabled": true,
+            "age_group": "",
+            "business_phones": [],
+            "city": "",
+            "company_name": "",
+            "consent_provided_for_minor": "",
+            "cost_center": "",
+            "country": "",
+            "creation_type": "",
+            "department": "IT",
+            "disable_password_expiration": false,
+            "disable_strong_password": false,
+            "display_name": "az104-user1",
+            "division": "",
+            "employee_hire_date": "",
+            "employee_id": "",
+            "employee_type": "",
+            "external_user_state": "",
+            "fax_number": "",
+            "force_password_change": false,
+            "given_name": "",
+            "id": "/users/db52de78-afb0-4874-936b-14ed833ec140",
+            "im_addresses": [],
+            "job_title": "IT Lab Administrator",
+            "mail": "",
+            "mail_nickname": "az104-user1",
+            "manager_id": "",
+            "mobile_phone": "",
+            "object_id": "db52de78-afb0-4874-936b-14ed833ec140",
+            "office_location": "",
+            "onpremises_distinguished_name": "",
+            "onpremises_domain_name": "",
+            "onpremises_immutable_id": "",
+            "onpremises_sam_account_name": "",
+            "onpremises_security_identifier": "",
+            "onpremises_sync_enabled": false,
+            "onpremises_user_principal_name": "",
+            "other_mails": [],
+            "password": "TempPass123!@#",
+            "postal_code": "",
+            "preferred_language": "",
+            "proxy_addresses": [],
+            "show_in_address_list": true,
+            "state": "",
+            "street_address": "",
+            "surname": "",
+            "timeouts": null,
+            "usage_location": "US",
+            "user_principal_name": "az104-user1@greqitgmail.onmicrosoft.com",
+            "user_type": ""
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "password"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJyZWFkIjozMDAwMDAwMDAwMDAsInVwZGF0ZSI6MzAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0="
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
