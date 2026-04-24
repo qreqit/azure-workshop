@@ -17,13 +17,5 @@ resource "azurerm_resource_group_template_deployment" "template_disk" {
   resource_group_name = azurerm_resource_group.main.name
   deployment_mode     = "Incremental"
   template_content    = file("${path.module}/task2_template.json")
-  parameters_content  = file("${path.module}/parameters.tfdeploy.json")
-
-  # Avoid drift noise because ARM deployment resource returns normalized JSON.
-  lifecycle {
-    ignore_changes = [
-      template_content,
-      parameters_content
-    ]
-  }
+  parameters_content  = file("${path.module}/parameters.json")
 }

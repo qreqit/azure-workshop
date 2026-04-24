@@ -34,3 +34,18 @@ module "lab05" {
 
   location = var.location
 }
+
+
+module "lab06" {
+  source   = "./lab06"
+  location = var.location
+}
+module "lab07" {
+  source        = "./lab07"
+  location      = var.location
+  my_ip_address = var.lab7.my_ip_address
+}
+module "lab08" {
+  source   = "./lab08"
+  location = var.location
+}

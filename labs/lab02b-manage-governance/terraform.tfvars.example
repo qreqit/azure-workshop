@@ -1,6 +1,0 @@
-location                     = "eastus"
-resource_group_name          = "az104-rg2"
-required_tag_name            = "Cost Center"
-required_tag_value           = "000"
-policy_phase                 = "inherit"
-lock_name                    = "rg-lock"

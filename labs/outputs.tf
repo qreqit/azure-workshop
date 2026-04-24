@@ -5,10 +5,7 @@ output "resource_group_name" {
 
 output "lab1" {
   value = {
-    user_principal_name = module.lab01.user_principal_name
-    user_password       = module.lab01.user_password
     user_id             = module.lab01.user_id
-    invited_user_id     = module.lab01.invited_user_id
     invitation_url      = module.lab01.invitation_url
     group_id            = module.lab01.group_id
   }
@@ -27,9 +24,12 @@ output "lab2a" {
 
 output "lab2b" {
   value = {
-    resource_group_name = module.lab02b.resource_group_name
-    require_policy_id   = module.lab02b.require_cost_center_policy_assignment_id
-    inherit_policy_id   = module.lab02b.inherit_cost_center_policy_assignment_id
+    subscription_id      = module.lab02b.subscription_id
+    effective_phase      = module.lab02b.effective_policy_phase
+    require_policy_id    = module.lab02b.require_policy_assignment_id
+    inherit_policy_id    = module.lab02b.inherit_policy_assignment_id
+    remediation_task_id  = module.lab02b.inherit_policy_remediation_id
+    resource_group_lock  = module.lab02b.resource_group_lock_id
   }
   description = "Outputs for Lab 2b including resource group and policy assignment IDs."
 }
@@ -67,5 +67,38 @@ output "lab5" {
     route_table_name        = module.lab05.route_table_name
   }
   description = "Outputs for Lab 5 including VM and networking details."
+  sensitive   = true
+}
+
+output "lab6" {
+  value = {
+    resource_group_name     = module.lab06.resource_group_name
+    vm_admin_password       = module.lab06.vm_admin_password
+    lb_public_ip_address    = module.lab06.lb_public_ip_address
+    appgw_public_ip_address = module.lab06.appgw_public_ip_address
+  }
+  description = "Outputs for Lab 6 including Load Balancer and App Gateway details."
+  sensitive   = true
+}
+
+
+output "lab7" {
+  value = {
+    resource_group_name                = module.lab07.resource_group_name
+    storage_account_name               = module.lab07.storage_account_name
+    storage_account_primary_access_key = module.lab07.storage_account_primary_access_key
+  }
+  description = "Outputs for Lab 7 including storage account details."
+  sensitive   = true
+}
+
+output "lab8" {
+  value = {
+    resource_group_name = module.lab08.resource_group_name
+    vm_admin_password   = module.lab08.vm_admin_password
+    vmss_name           = module.lab08.vmss_name
+    vmss_public_ip      = module.lab08.vmss_public_ip
+  }
+  description = "Outputs for Lab 8 including VMSS details."
   sensitive   = true
 }

@@ -1,10 +1,10 @@
 resource "azurerm_management_group" "main" {
-  name         = var.management_group_id
-  display_name = var.management_group_display_name
+  name         = "az104-mg1"
+  display_name = "az104-mg1"
 }
 
 resource "azuread_group" "helpdesk" {
-  display_name     = var.helpdesk_group_name
+  display_name     = "Help Desk"
   security_enabled = true
 }
 
