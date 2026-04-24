@@ -1,0 +1,13 @@
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "project-workshop"
+    storage_account_name = "projectworkshopterraform"
+    container_name       = "terraform-backend"
+    key                  = "infra.tfstate"
+
+    subscription_id = "<YOUR_SUBSCRIPTION_ID>"
+    tenant_id       = "<YOUR_TENANT_ID>"
+    client_id       = "<YOUR_CLIENT_ID>"
+    client_secret   = "<YOUR_CLIENT_SECRET>"
+  }
+}
