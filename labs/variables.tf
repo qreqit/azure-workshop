@@ -58,3 +58,12 @@ variable "lab1" {
   sensitive   = true
   description = "Configuration for Lab 1 including user details."
 }
+
+variable "lab7" {
+  type = object({
+    my_ip_address = string
+  })
+  nullable    = false
+  sensitive   = true
+  description = "Configuration for Lab 7 including IP restrictions."
+}
