@@ -24,12 +24,9 @@ output "lab2a" {
 
 output "lab2b" {
   value = {
-    subscription_id      = module.lab02b.subscription_id
-    effective_phase      = module.lab02b.effective_policy_phase
-    require_policy_id    = module.lab02b.require_policy_assignment_id
-    inherit_policy_id    = module.lab02b.inherit_policy_assignment_id
-    remediation_task_id  = module.lab02b.inherit_policy_remediation_id
-    resource_group_lock  = module.lab02b.resource_group_lock_id
+    resource_group_name = module.lab02b.resource_group_name
+    require_policy_id   = module.lab02b.require_cost_center_policy_assignment_id
+    inherit_policy_id   = module.lab02b.inherit_cost_center_policy_assignment_id
   }
   description = "Outputs for Lab 2b including resource group and policy assignment IDs."
 }

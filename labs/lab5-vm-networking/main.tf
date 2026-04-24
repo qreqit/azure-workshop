@@ -39,7 +39,7 @@ resource "azurerm_windows_virtual_machine" "core_services" {
   name                  = "CoreServicesVM"
   location              = azurerm_resource_group.main.location
   resource_group_name   = azurerm_resource_group.main.name
-  size                  = "Standard_D2s_v3"
+  size                  = "Standard_B2s"
   admin_username        = "localadmin"
   admin_password        = random_password.vm_password.result
   network_interface_ids = [azurerm_network_interface.core_services.id]

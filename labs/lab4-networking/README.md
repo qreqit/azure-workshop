@@ -24,7 +24,7 @@ Only generic lab values are used:
 ## Quick start
 
 ```bash
-cd /home/greqit/azure-workshop/labs/lab4
+cd /home/greqit/azure-workshop/labs/lab4-networking
 cp terraform.tfvars.example terraform.tfvars
 terraform init
 terraform plan
